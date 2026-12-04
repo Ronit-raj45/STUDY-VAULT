@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyVault — Syllabus & Study Progress Tracker</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — LIGHT/DARK MODES & 7 LUXURY THEME PALETTES
+       ========================================================================= */
+    :root {
+      /* Base Light Surface Palette (System Default) */
+      --bg-page: #f3f7f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-elevated: #f8fafc;
+      --bg-hover: #e2e8f0;
+      --bg-input: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.88);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+
+      /* Active Accent Tokens (System Default — Emerald Green) */
+      --accent: #059669;
+      --accent-2: #10b981;
+      --accent-hover: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.11);
+      --accent-border: rgba(5, 150, 105, 0.34);
+      --accent-glow: rgba(16, 185, 129, 0.36);
+
+      /* Semantic Status Tokens */
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --info: #0284c7;
+      --info-soft: rgba(2, 132, 199, 0.12);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.11);
+      --video-bg: rgba(244, 63, 94, 0.10);
+      --video-border: rgba(244, 63, 94, 0.28);
+      --video-text: #e11d48;
+
+      /* Elevation & Geometry */
+      --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-popover: 0 18px 46px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.08);
+      --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.26);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Dark Mode Base Surface Tokens */
+    [data-theme="dark"] {
+      --bg-page: #080d17;
+      --bg-surface: #111827;
+      --bg-subtle: #182234;
+      --bg-elevated: #162032;
+      --bg-hover: #22304a;
+      --bg-input: #0d1424;
+      --bg-header: rgba(11, 17, 32, 0.88);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --warning: #f59e0b;
+      --info: #38bdf8;
+      --danger: #fb7185;
+      --video-bg: rgba(244, 63, 94, 0.15);
+      --video-border: rgba(244, 63, 94, 0.35);
+      --video-text: #fb7185;
+      --shadow-xs: 0 1px 4px rgba(0, 0, 0, 0.30);
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.34);
+      --shadow-popover: 0 22px 54px rgba(0, 0, 0, 0.62);
+      --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.72);
+    }
+
+    /* --- 7 LUXURY PALETTES (LIGHT & DARK PAGE TINTS + ACCENTS) --- */
+
+    /* 1. System Default — Emerald Green */
+    [data-palette="system"][data-theme="light"] {
+      --bg-page: #f2f7f5;
+      --accent: #059669; --accent-2: #10b981; --accent-hover: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.11); --accent-border: rgba(5, 150, 105, 0.34); --accent-glow: rgba(16, 185, 129, 0.38);
+    }
+    [data-palette="system"][data-theme="dark"] {
+      --bg-page: #071015;
+      --accent: #10b981; --accent-2: #34d399; --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.15); --accent-border: rgba(16, 185, 129, 0.38); --accent-glow: rgba(16, 185, 129, 0.40);
+    }
+
+    /* 2. Frosty — Glacier Sky Blue */
+    [data-palette="frosty"][data-theme="light"] {
+      --bg-page: #f0f7fc;
+      --accent: #0284c7; --accent-2: #38bdf8; --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.11); --accent-border: rgba(56, 189, 248, 0.42); --accent-glow: rgba(56, 189, 248, 0.40);
+    }
+    [data-palette="frosty"][data-theme="dark"] {
+      --bg-page: #07111e;
+      --accent: #38bdf8; --accent-2: #0284c7; --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.15); --accent-border: rgba(56, 189, 248, 0.40); --accent-glow: rgba(56, 189, 248, 0.42);
+    }
+
+    /* 3. Wind — Fresh Teal Mint */
+    [data-palette="wind"][data-theme="light"] {
+      --bg-page: #effaf8;
+      --accent: #0d9488; --accent-2: #14b8a6; --accent-hover: #0f766e;
+      --accent-soft: rgba(13, 148, 136, 0.11); --accent-border: rgba(20, 184, 166, 0.38); --accent-glow: rgba(20, 184, 166, 0.38);
+    }
+    [data-palette="wind"][data-theme="dark"] {
+      --bg-page: #061315;
+      --accent: #14b8a6; --accent-2: #2dd4bf; --accent-hover: #0d9488;
+      --accent-soft: rgba(20, 184, 166, 0.15); --accent-border: rgba(20, 184, 166, 0.40); --accent-glow: rgba(20, 184, 166, 0.40);
+    }
+
+    /* 4. Crimson Red — Vibrant Crimson */
+    [data-palette="crimson"][data-theme="light"] {
+      --bg-page: #fdf2f4;
+      --accent: #e11d48; --accent-2: #f43f5e; --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.10); --accent-border: rgba(244, 63, 94, 0.36); --accent-glow: rgba(244, 63, 94, 0.36);
+    }
+    [data-palette="crimson"][data-theme="dark"] {
+      --bg-page: #140910;
+      --accent: #f43f5e; --accent-2: #fb7185; --accent-hover: #e11d48;
+      --accent-soft: rgba(244, 63, 94, 0.15); --accent-border: rgba(244, 63, 94, 0.40); --accent-glow: rgba(244, 63, 94, 0.40);
+    }
+
+    /* 5. Innova — Royal Purple */
+    [data-palette="innova"][data-theme="light"] {
+      --bg-page: #f5f3ff;
+      --accent: #7c3aed; --accent-2: #8b5cf6; --accent-hover: #6d28d9;
+      --accent-soft: rgba(124, 58, 237, 0.11); --accent-border: rgba(139, 92, 246, 0.38); --accent-glow: rgba(139, 92, 246, 0.38);
+    }
+    [data-palette="innova"][data-theme="dark"] {
+      --bg-page: #0e0a1a;
+      --accent: #8b5cf6; --accent-2: #a78bfa; --accent-hover: #7c3aed;
+      --accent-soft: rgba(139, 92, 246, 0.16); --accent-border: rgba(139, 92, 246, 0.42); --accent-glow: rgba(139, 92, 246, 0.42);
+    }
+
+    /* 6. Sunset Gold — Rich Amber Gold */
+    [data-palette="sunset"][data-theme="light"] {
+      --bg-page: #fdf8ee;
+      --accent: #d97706; --accent-2: #f59e0b; --accent-hover: #b45309;
+      --accent-soft: rgba(217, 119, 6, 0.12); --accent-border: rgba(245, 158, 11, 0.40); --accent-glow: rgba(245, 158, 11, 0.38);
+    }
+    [data-palette="sunset"][data-theme="dark"] {
+      --bg-page: #140f07;
+      --accent: #f59e0b; --accent-2: #fbbf24; --accent-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.16); --accent-border: rgba(245, 158, 11, 0.42); --accent-glow: rgba(245, 158, 11, 0.42);
+    }
+
+    /* 7. Midnight — Deep Ocean Cyan */
+    [data-palette="midnight"][data-theme="light"] {
+      --bg-page: #eef8fb;
+      --accent: #0284c7; --accent-2: #06b6d4; --accent-hover: #0369a1;
+      --accent-soft: rgba(6, 182, 212, 0.12); --accent-border: rgba(6, 182, 212, 0.38); --accent-glow: rgba(6, 182, 212, 0.38);
+    }
+    [data-palette="midnight"][data-theme="dark"] {
+      --bg-page: #061019;
+      --accent: #06b6d4; --accent-2: #22d3ee; --accent-hover: #0891b2;
+      --accent-soft: rgba(6, 182, 212, 0.16); --accent-border: rgba(6, 182, 212, 0.42); --accent-glow: rgba(6, 182, 212, 0.42);
+    }
+
+    /* =========================================================================
+       2. GLOBAL RESET & BASE STYLES
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.22s ease;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 14px 14px 56px; }
+
+    /* =========================================================================
+       3. STICKY HEADER, RR MONOGRAM LOGO & TRACK BAR
+       ========================================================================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+
+    /* Sleek RR Monogram Logo Badge */
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .rr-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 6px 16px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.18s ease;
+    }
+    .rr-badge:hover { transform: translateY(-1px); }
+    .rr-badge svg { width: 34px; height: 34px; display: block; }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 4 Rounded-Square Header Icon Buttons */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+    }
+    .h-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+    .h-icon-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .h-icon-btn.accent-tint {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .h-icon-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* =========================================================================
+       4. FLOATING "THEME STUDIO" POPOVER (EXACT SCREENSHOT STYLE)
+       ========================================================================= */
+    .theme-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 14px;
+      width: min(296px, calc(100vw - 24px));
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      box-shadow: var(--shadow-popover);
+      padding: 14px;
+      z-index: 300;
+      animation: popIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .theme-popover.open { display: block; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 12px;
+    }
+    .tp-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tp-current {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Segmented Dark / Light Switch */
+    .tp-segment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+    .tp-mode-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .tp-mode-btn:hover { color: var(--text-primary); }
+    .tp-mode-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px var(--accent-glow);
+    }
+
+    /* 7 Luxury Theme Rows */
+    .tp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tp-item {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .tp-item:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .tp-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .tp-item-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .tp-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+    }
+    .tp-check {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+      opacity: 0;
+      transform: scale(0.7);
+      transition: 0.15s ease;
+    }
+    .tp-item.active .tp-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Collapsible Pomodoro Timer Drawer */
+    .pomo-drawer {
+      display: none;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+    }
+    .pomo-drawer.open { display: block; }
+    .pomo-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pomo-left { display: flex; align-items: center; gap: 10px; }
+    .pomo-time {
+      font-size: 1.7rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .pomo-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .pomo-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* Shared Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-ghost {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover { border-color: var(--accent-border); color: var(--text-primary); background: var(--bg-hover); }
+    .btn-sm { padding: 6px 11px; font-size: 0.76rem; border-radius: 9px; }
+
+    /* =========================================================================
+       5. TRACK SWITCHER BAR (BELOW HEADER)
+       ========================================================================= */
+    .track-bar-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 14px 4px;
+    }
+    .track-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .track-bar::-webkit-scrollbar { display: none; }
+    .track-pill {
+      flex-shrink: 0;
+      padding: 8px 18px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.16s ease;
+    }
+    .track-pill:hover { border-color: var(--accent-border); color: var(--text-primary); }
+    .track-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 5px 14px var(--accent-glow);
+    }
+
+    /* =========================================================================
+       6. WELCOME CARD & SYLLABUS BLUEPRINT BANNER
+       ========================================================================= */
+    .welcome-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .welcome-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .welcome-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .welcome-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .soft-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .target-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Syllabus Blueprint Banner */
+    .blueprint-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .blueprint-banner:hover {
+      border-color: var(--accent-border);
+      border-left-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .bp-banner-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .bp-banner-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       7. 4 CLICKABLE KPI CARDS (EXACT SCREENSHOT STYLING)
+       ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px 15px 14px;
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 126px;
+      transition: all 0.18s ease;
+    }
+    .kpi-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.active-kpi {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-label {
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .kpi-acc-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--info);
+      letter-spacing: 0.03em;
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 8px 0 6px;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+    .kpi-value.is-accent { color: var(--accent); }
+    .kpi-value.is-amber  { color: var(--warning); }
+    .kpi-value.is-blue   { color: var(--info); }
+    .kpi-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .kpi-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+    .kpi-fill.is-blue { background: var(--info); }
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* =========================================================================
+       8. SUBJECT PILLS, FILTERS & SEARCH BAR
+       ========================================================================= */
+    .subject-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0 8px;
+      margin-bottom: 8px;
+    }
+    .subject-bar::-webkit-scrollbar { display: none; }
+    .subj-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.16s ease;
+    }
+    .subj-pill:hover { border-color: var(--accent-border); color: var(--text-primary); }
+    .subj-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 5px 14px var(--accent-glow);
+    }
+    .subj-pct {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+    .subj-pill.active .subj-pct {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .filter-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.79rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--accent-border); color: var(--text-primary); }
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-xs);
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* =========================================================================
+       9. CHAPTER ACCORDION CARDS (EXACT SCREENSHOT LAYOUT)
+       ========================================================================= */
+    .chapters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .chapter-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .chapter-card:hover { border-color: var(--accent-border); }
+    .chapter-row {
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chapter-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1;
+      min-width: 175px;
+      cursor: pointer;
+    }
+    .chap-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.15s ease;
+    }
+    .chapter-card.open .chap-chevron {
+      transform: rotate(180deg);
+      background: var(--accent-soft);
+    }
+    .chap-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+    .chap-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Chapter Inline Action Pills (Video, Pin, Quiz) */
+    .chapter-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-video-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--video-bg);
+      border: 1px solid var(--video-border);
+      color: var(--video-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .btn-video-pill:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-pin-circle {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      transition: all 0.15s ease;
+    }
+    .btn-pin-circle:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    .btn-pin-circle.pinned {
+      background: var(--video-bg);
+      border-color: var(--video-border);
+      box-shadow: 0 0 0 2px var(--video-bg);
+    }
+    .btn-quiz-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .btn-quiz-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Chapter Topics Body */
+    .chapter-body {
+      display: none;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      padding: 6px 14px 10px;
+    }
+    .chapter-card.open .chapter-body { display: block; }
+    .topic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 2px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .topic-row:last-child { border-bottom: none; }
+    .topic-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .topic-check {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .topic-text {
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      line-height: 1.4;
+      transition: color 0.15s ease;
+    }
+    .topic-text.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .rev-toggle {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+    .rev-toggle:hover { border-color: var(--warning); color: var(--warning); }
+    .rev-toggle.flagged {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    /* =========================================================================
+       10. QUIZ & 3D FLASHCARDS ARENA
+       ========================================================================= */
+    .arena-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    .arena-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .arena-title { font-size: 1.04rem; font-weight: 800; }
+    .arena-sub { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
+    .arena-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .select-box, .input-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .select-box:focus, .input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .arena-subj-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .arena-subj-row select { width: auto; min-width: 200px; padding: 8px 12px; font-weight: 700; }
+
+    /* Quiz Styling */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .quiz-question {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+    .quiz-opt:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    .quiz-opt.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 700;
+    }
+    .quiz-opt.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .quiz-exp {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--accent);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* 3D Flashcards */
+    .fc-stage {
+      perspective: 1100px;
+      margin: 12px 0 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .fc-card {
+      position: relative;
+      width: 100%;
+      min-height: 190px;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      box-shadow: inset 0 0 28px var(--accent-soft);
+    }
+    .fc-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .fc-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.5;
+      max-width: 560px;
+    }
+
+    .form-grid { display: grid; gap: 10px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    /* =========================================================================
+       11. MODALS: ANIMATED WELCOME ONBOARDING, BLUEPRINT & YOUTUBE PIN
+       ========================================================================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(8, 13, 23, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-overlay.open {
+      display: flex;
+      animation: overlayFade 0.24s ease;
+    }
+    @keyframes overlayFade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalScale 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-box.wide { max-width: 740px; }
+    @keyframes modalScale {
+      from { opacity: 0; transform: translateY(16px) scale(0.94); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .modal-head h2 { font-size: 1.05rem; font-weight: 800; }
+    .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+    .close-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .close-x:hover { border-color: var(--accent-border); color: var(--text-primary); }
+
+    /* Animated Welcome & Onboarding Pop-up Showcase */
+    .ob-card {
+      padding: 26px 22px 22px;
+      position: relative;
+      overflow-y: auto;
+    }
+    .ob-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+    }
+    .ob-hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .ob-logo-wrap {
+      display: inline-flex;
+      margin-bottom: 12px;
+      animation: obStagger 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ob-logo-lg {
+      width: 66px;
+      height: 66px;
+      border-radius: 19px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 12px 30px var(--accent-glow), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ob-logo-lg svg { width: 52px; height: 52px; }
+    .ob-title {
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      animation: obStagger 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+    .ob-creator-wrap {
+      margin-top: 8px;
+      animation: obStagger 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+    .ob-creator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-border);
+      position: relative;
+      overflow: hidden;
+      animation: creatorGlow 2.4s ease-in-out infinite;
+    }
+    .ob-creator-pill::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: shimmerSweep 2.8s ease-in-out infinite;
+    }
+    @keyframes shimmerSweep {
+      0%   { left: -80%; }
+      55%  { left: 140%; }
+      100% { left: 140%; }
+    }
+    @keyframes creatorGlow {
+      0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft), 0 0 12px var(--accent-soft); }
+      50%      { box-shadow: 0 0 0 4px var(--accent-soft), 0 0 22px var(--accent-glow); }
+    }
+    @keyframes obStagger {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ob-form {
+      display: grid;
+      gap: 13px;
+      animation: obStagger 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+    }
+    .ob-track-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .ob-track-btn {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.16s ease;
+    }
+    .ob-track-btn:hover { border-color: var(--accent-border); color: var(--text-primary); }
+    .ob-track-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    /* Syllabus Blueprint Modal Specifics */
+    .bp-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      min-height: 58px;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .bp-tabs::-webkit-scrollbar { display: none; }
+    .bp-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 9px 15px;
+      line-height: 1.3;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+    .bp-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .bp-summary {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .bp-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .bp-unit {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+    .bp-uhead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .bp-uname {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+    .bp-umarks {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .bp-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .bp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 0;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bp-uchaps { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* Toast & Footer */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 18px);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1.5px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-popover);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      z-index: 1200;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 18px 10px 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* =========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 780px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .quiz-opts { grid-template-columns: 1fr; }
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .blueprint-banner { flex-direction: column; align-items: flex-start; }
+      .chapter-row { align-items: flex-start; }
+      .chapter-actions { width: 100%; justify-content: flex-end; padding-top: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. STICKY HEADER + FLOATING THEME STUDIO + POMODORO DRAWER
+       ========================================================================= -->
+  <header class="header">
+    <div class="header-inner">
+      <!-- New Sleek RR Monogram Logo Badge -->
+      <div class="brand">
+        <div class="rr-badge" aria-label="RR Monogram Logo">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="52" height="52" rx="13" stroke="rgba(255,255,255,0.42)" stroke-width="1.8" />
+            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" letter-spacing="-1.5">RR</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">StudyVault</div>
+          <div class="brand-sub">Created by Ronit Raj</div>
+        </div>
+      </div>
+
+      <!-- 4 Clean Rounded-Square Header Icon Buttons -->
+      <div class="header-actions">
+        <button class="h-icon-btn accent-tint" id="btnJumpArena" type="button" title="Quiz & 3D Flashcards Arena" aria-label="Quiz and Flashcards Arena">⚡</button>
+        <button class="h-icon-btn" id="btnPomoToggle" type="button" title="Pomodoro Study Timer" aria-label="Toggle Pomodoro Timer">⏱</button>
+        <button class="h-icon-btn" id="btnThemeStudio" type="button" title="Theme Studio" aria-label="Open Theme Studio" aria-expanded="false">🎨</button>
+        <button class="h-icon-btn" id="btnOpenProfile" type="button" title="Profile & Welcome Setup" aria-label="Open Profile Setup">👤</button>
+      </div>
+
+      <!-- Floating Theme Studio Popover (Exact Screenshot Design) -->
+      <div class="theme-popover" id="themePopover" role="dialog" aria-label="Theme Studio">
+        <div class="tp-header">
+          <div class="tp-title"><span>🎨</span><span>Theme Studio</span></div>
+          <div class="tp-current" id="tpCurrentName">System Default</div>
+        </div>
+
+        <div class="tp-segment" role="group" aria-label="Color Mode">
+          <button type="button" class="tp-mode-btn" id="modeDarkBtn" data-mode="dark">🌙 Dark</button>
+          <button type="button" class="tp-mode-btn active" id="modeLightBtn" data-mode="light">☀️ Light</button>
+        </div>
+
+        <div class="tp-list" id="tpList"></div>
+      </div>
+    </div>
+
+    <!-- Collapsible Pomodoro Timer Drawer -->
+    <div class="pomo-drawer" id="pomoDrawer">
+      <div class="pomo-inner">
+        <div class="pomo-left">
+          <div class="pomo-time" id="pomoDisplay">25:00</div>
+          <span class="pomo-tag" id="pomoModeTag">Focus</span>
+        </div>
+        <div class="pomo-group">
+          <button type="button" class="btn btn-ghost btn-sm" data-pomo="25" data-pomo-label="Focus">25m Focus</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-pomo="5" data-pomo-label="Short Break">5m Break</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-pomo="15" data-pomo-label="Long Break">15m Long</button>
+        </div>
+        <div class="pomo-group">
+          <button type="button" class="btn btn-primary btn-sm" id="pomoStartBtn">Start</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="pomoResetBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Track Switcher Pills Bar -->
+  <div class="track-bar-wrap">
+    <nav class="track-bar" id="trackBar" aria-label="Exam Tracks">
+      <button type="button" class="track-pill active" data-track-pill="class10">Class 10</button>
+      <button type="button" class="track-pill" data-track-pill="class9">Class 9</button>
+      <button type="button" class="track-pill" data-track-pill="jee">JEE</button>
+      <button type="button" class="track-pill" data-track-pill="neet">NEET</button>
+    </nav>
+  </div>
+
+  <!-- =========================================================================
+       2. MAIN DASHBOARD
+       ========================================================================= -->
+  <main class="container">
+
+    <!-- Welcome Card -->
+    <section class="welcome-card">
+      <div>
+        <h1 class="welcome-title" id="welcomeHeading">Welcome, Ronit Raj</h1>
+        <p class="welcome-sub" id="welcomeSub">Class 10 CBSE (2026-27)</p>
+        <div class="welcome-pills">
+          <span class="soft-pill" id="welcomeTrackPill">Class 10 CBSE</span>
+          <span class="target-pill" id="welcomeTargetPill">🎯 Target: 95% - 99%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Syllabus Blueprint & Marks Weightage Banner -->
+    <section class="blueprint-banner" id="openBlueprintBtn" role="button" tabindex="0">
+      <div>
+        <div class="bp-banner-title">📘 Syllabus Blueprint &amp; Marks Weightage</div>
+        <div class="bp-banner-sub" id="bpBannerSub">Explore unit-wise marks distribution and weightage bars for Class 10 CBSE (2026-27)</div>
+      </div>
+      <span class="btn btn-primary btn-sm" style="white-space:nowrap;">View Blueprint →</span>
+    </section>
+
+    <!-- 4 Clickable KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card active-kpi" id="kpiCardAll" data-kpi="all">
+        <div class="kpi-top">
+          <span class="kpi-label" id="kpiTrackTitle">CLASS 10 OVERALL</span>
+        </div>
+        <div class="kpi-value" id="kpiOverallPct">0%</div>
+        <div>
+          <div class="kpi-track"><div class="kpi-fill" id="kpiOverallBar" style="width:0%"></div></div>
+          <div class="kpi-sub" id="kpiOverallSub">0 / 0 topics completed</div>
+        </div>
+      </div>
+
+      <div class="kpi-card" id="kpiCardDone" data-kpi="done">
+        <div class="kpi-top">
+          <span class="kpi-label">1. COMPLETED</span>
+        </div>
+        <div class="kpi-value is-accent" id="kpiDoneVal">0</div>
+        <div class="kpi-sub">Click to filter completed</div>
+      </div>
+
+      <div class="kpi-card" id="kpiCardRev" data-kpi="rev">
+        <div class="kpi-top">
+          <span class="kpi-label">2. NEEDS REVISION</span>
+        </div>
+        <div class="kpi-value is-amber" id="kpiRevVal">0</div>
+        <div class="kpi-sub">Click to filter revision</div>
+      </div>
+
+      <div class="kpi-card" id="kpiCardPractice">
+        <div class="kpi-top">
+          <span class="kpi-label">PRACTICE</span>
+          <span class="kpi-acc-badge" id="kpiAccBadge">ACC 0%</span>
+        </div>
+        <div class="kpi-value is-blue" id="kpiPracticeVal">0 / 0</div>
+        <div>
+          <div class="kpi-track"><div class="kpi-fill is-blue" id="kpiPracticeBar" style="width:0%"></div></div>
+          <div class="kpi-sub">Solved / Attempted • Goal: 30/day</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subject Pills -->
+    <div class="subject-bar" id="subjectBar" role="tablist" aria-label="Subjects"></div>
+
+    <!-- Filter Pills -->
+    <div class="filter-pills">
+      <button type="button" class="filter-btn active" data-filter="all">All Topics</button>
+      <button type="button" class="filter-btn" data-filter="done">Completed</button>
+      <button type="button" class="filter-btn" data-filter="rev">Needs Revision</button>
+      <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+    </div>
+
+    <!-- Full-Width Search Input -->
+    <div class="search-wrap">
+      <input type="search" id="searchInput" class="search-input" placeholder="Search chapter or topic..." />
+    </div>
+
+    <!-- Chapter Accordion Cards -->
+    <section class="chapters-list" id="chaptersList"></section>
+
+    <!-- Quiz & 3D Flashcards Arena -->
+    <section class="arena-card" id="arenaSection">
+      <div class="arena-head">
+        <div>
+          <h2 class="arena-title">⚡ Quiz &amp; 3D Flashcards Arena</h2>
+          <p class="arena-sub">Test your mastery with instant explanations, 3D flip cards, and custom questions</p>
+        </div>
+        <div class="arena-tabs">
+          <button type="button" class="filter-btn active" data-arena-tab="quiz">Quick Quiz</button>
+          <button type="button" class="filter-btn" data-arena-tab="flash">3D Flashcards</button>
+          <button type="button" class="filter-btn" data-arena-tab="add">+ Add Custom</button>
+        </div>
+      </div>
+
+      <div class="arena-subj-row">
+        <label for="arenaSubjSelect" style="font-size:0.79rem;font-weight:700;color:var(--text-muted);">Active Subject:</label>
+        <select id="arenaSubjSelect" class="select-box"></select>
+      </div>
+
+      <!-- Mode 1: Quick Quiz -->
+      <div id="arenaQuizPane">
+        <div class="quiz-meta">
+          <span id="quizCounter">Question 1 of 1</span>
+          <span id="quizScoreMeta">Solved: 0 / 0</span>
+        </div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <div class="quiz-exp hidden" id="quizExp"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+          <button type="button" class="btn btn-primary btn-sm" id="quizNextBtn">Next Question →</button>
+        </div>
+      </div>
+
+      <!-- Mode 2: 3D Flashcards -->
+      <div id="arenaFlashPane" class="hidden">
+        <div class="quiz-meta">
+          <span id="fcCounter">Card 1 of 1</span>
+          <span>Tap card to flip in 3D</span>
+        </div>
+        <div class="fc-stage" id="fcStage" role="button" tabindex="0" aria-label="Flip 3D flashcard">
+          <div class="fc-card" id="fcCard">
+            <div class="fc-face">
+              <div class="fc-tag">Question / Concept</div>
+              <div class="fc-text" id="fcFront"></div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-tag">Answer / Formula</div>
+              <div class="fc-text" id="fcBack"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:8px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="fcPrevBtn">← Prev</button>
+          <button type="button" class="btn btn-primary btn-sm" id="fcFlipBtn">Flip Card</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="fcNextBtn">Next →</button>
+        </div>
+      </div>
+
+      <!-- Mode 3: Add Custom MCQ / Flashcard -->
+      <div id="arenaAddPane" class="hidden">
+        <form id="customForm" class="form-grid">
+          <div class="form-row-2">
+            <div>
+              <label for="customType" class="field-label">Card Type</label>
+              <select id="customType" class="select-box">
+                <option value="flash">3D Flashcard</option>
+                <option value="quiz">MCQ Question</option>
+              </select>
+            </div>
+            <div>
+              <label for="customQ" class="field-label">Question / Concept</label>
+              <input type="text" id="customQ" class="input-field" placeholder="Enter question or concept..." required />
+            </div>
+          </div>
+
+          <div id="customFlashFields">
+            <label for="customAns" class="field-label">Answer / Formula</label>
+            <textarea id="customAns" class="input-field" rows="3" placeholder="Write clear answer, formula, or memory trick..."></textarea>
+          </div>
+
+          <div id="customQuizFields" class="form-grid hidden">
+            <div class="form-row-2">
+              <input type="text" id="optA" class="input-field" placeholder="Option A" />
+              <input type="text" id="optB" class="input-field" placeholder="Option B" />
+              <input type="text" id="optC" class="input-field" placeholder="Option C" />
+              <input type="text" id="optD" class="input-field" placeholder="Option D" />
+            </div>
+            <div class="form-row-2">
+              <select id="correctIdx" class="select-box">
+                <option value="0">Correct: Option A</option>
+                <option value="1">Correct: Option B</option>
+                <option value="2">Correct: Option C</option>
+                <option value="3">Correct: Option D</option>
+              </select>
+              <input type="text" id="customExp" class="input-field" placeholder="Short explanation (optional)" />
+            </div>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary btn-sm">Save to Selected Subject</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      StudyVault • 2026-27 Syllabus &amp; Study Progress Tracker • Created by <strong style="color:var(--text-primary);">Ronit Raj</strong> • Saved locally on your device
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       3. ANIMATED WELCOME & ONBOARDING POP-UP MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="obTitleText">
+    <div class="modal-box">
+      <div class="ob-card">
+        <button type="button" class="close-x ob-close hidden" id="closeObModal" aria-label="Close">×</button>
+
+        <div class="ob-hero">
+          <div class="ob-logo-wrap">
+            <div class="ob-logo-lg">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="52" height="52" rx="13" stroke="rgba(255,255,255,0.48)" stroke-width="1.8" />
+                <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" letter-spacing="-1.5">RR</text>
+              </svg>
+            </div>
+          </div>
+          <h2 class="ob-title" id="obTitleText">Welcome to StudyVault</h2>
+          <div class="ob-creator-wrap">
+            <span class="ob-creator-pill">✨ Created by Ronit Raj</span>
+          </div>
+        </div>
+
+        <form id="onboardingForm" class="ob-form">
+          <div>
+            <label for="obNameInput" class="field-label">Student Name</label>
+            <input type="text" id="obNameInput" class="input-field" placeholder="e.g., Ronit Raj" required />
+          </div>
+
+          <div>
+            <span class="field-label">Primary Track</span>
+            <div class="ob-track-grid" id="obTrackGrid">
+              <button type="button" class="ob-track-btn selected" data-ob-track="class10">Class 10</button>
+              <button type="button" class="ob-track-btn" data-ob-track="class9">Class 9</button>
+              <button type="button" class="ob-track-btn" data-ob-track="jee">JEE</button>
+              <button type="button" class="ob-track-btn" data-ob-track="neet">NEET</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="obTargetSelect" class="field-label">Target Percentage</label>
+            <select id="obTargetSelect" class="select-box">
+              <option value="95% - 99%">95% - 99%</option>
+              <option value="90% - 95%">90% - 95%</option>
+              <option value="85% - 90%">85% - 90%</option>
+              <option value="80% - 85%">80% - 85%</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:11px 16px;font-size:0.9rem;">
+            Start Tracking →
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. SYLLABUS BLUEPRINT & MARKS WEIGHTAGE MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="blueprintModal" role="dialog" aria-modal="true" aria-labelledby="bpModalTitle">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="bpModalTitle">📘 Syllabus Blueprint &amp; Marks Weightage</h2>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:2px;">Unit-wise marks breakdown, weightage bars &amp; chapters</p>
+        </div>
+        <button type="button" class="close-x" id="closeBlueprintModal" aria-label="Close">×</button>
+      </div>
+      <div class="bp-tabs" id="bpTabs"></div>
+      <div class="modal-body" id="bpBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       5. PIN CUSTOM YOUTUBE URL MODAL (PER CHAPTER)
+       ========================================================================= -->
+  <div class="modal-overlay" id="ytPinModal" role="dialog" aria-modal="true" aria-labelledby="ytModalHeading">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="ytModalHeading">📌 Pin YouTube Lecture</h2>
+        <button type="button" class="close-x" id="closeYtModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" style="display:grid;gap:12px;">
+        <div id="ytChapterName" style="font-size:0.84rem;font-weight:700;color:var(--text-secondary);"></div>
+        <a id="ytDirectWatch" href="#" target="_blank" rel="noopener noreferrer" class="btn hidden" style="background:var(--video-bg);border:1px solid var(--video-border);color:var(--video-text);width:100%;">
+          ▶ Watch Pinned Video ↗
+        </a>
+        <div>
+          <label for="ytUrlInput" class="field-label">Custom YouTube Video / Playlist URL</label>
+          <input type="url" id="ytUrlInput" class="input-field" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="ytRemoveBtn">Remove Pin</button>
+          <button type="button" class="btn btn-primary btn-sm" id="ytSaveBtn">Save Pin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       1. 7 LUXURY THEME METADATA (MATCHING SCREENSHOT EXACTLY)
+       ========================================================================= */
+    const LUXURY_THEMES = [
+      { id: "system",   name: "System Default", dot: "#10b981" },
+      { id: "frosty",   name: "Frosty",         dot: "#38bdf8" },
+      { id: "wind",     name: "Wind",           dot: "#14b8a6" },
+      { id: "crimson",  name: "Crimson Red",    dot: "#f43f5e" },
+      { id: "innova",   name: "Innova",         dot: "#8b5cf6" },
+      { id: "sunset",   name: "Sunset Gold",    dot: "#f59e0b" },
+      { id: "midnight", name: "Midnight",       dot: "#06b6d4" }
+    ];
+
+    /* =========================================================================
+       2. COMPLETE 2026-27 SYLLABUS & MARKS WEIGHTAGE DATABASE
+       ========================================================================= */
+    const SYLLABUS = {
+      class10: {
+        shortLabel: "Class 10",
+        pillLabel: "Class 10 CBSE",
+        label: "Class 10 CBSE (2026-27)",
+        subjects: [
+          {
+            id: "c10_math", name: "Mathematics", totalMarks: 80, internal: 20,
+            units: [
+              { name: "Unit I: Number Systems", marks: 6, chaps: ["Real Numbers"] },
+              { name: "Unit II: Algebra", marks: 20, chaps: ["Polynomials", "Pair of Linear Equations in Two Variables", "Quadratic Equations", "Arithmetic Progressions"] },
+              { name: "Unit III: Coordinate Geometry", marks: 6, chaps: ["Coordinate Geometry"] },
+              { name: "Unit IV: Geometry", marks: 15, chaps: ["Triangles", "Circles"] },
+              { name: "Unit V: Trigonometry", marks: 12, chaps: ["Introduction to Trigonometry", "Some Applications of Trigonometry"] },
+              { name: "Unit VI: Mensuration", marks: 10, chaps: ["Areas Related to Circles", "Surface Areas and Volumes"] },
+              { name: "Unit VII: Statistics & Probability", marks: 11, chaps: ["Statistics", "Probability"] }
+            ],
+            chapters: [
+              { id: "m1",  title: "1. Real Numbers", topics: ["Fundamental Theorem of Arithmetic", "HCF & LCM via Prime Factorisation", "Proof of Irrationality (√2, √3, √5)"] },
+              { id: "m2",  title: "2. Polynomials", topics: ["Geometrical Meaning of Zeroes", "Relationship Between Zeroes & Coefficients", "Forming Quadratic Polynomials"] },
+              { id: "m3",  title: "3. Pair of Linear Equations", topics: ["Graphical Method & Consistency", "Substitution Method", "Elimination Method & Word Problems"] },
+              { id: "m4",  title: "4. Quadratic Equations", topics: ["Factorisation (Middle-Term Split)", "Quadratic Formula", "Nature of Roots (Discriminant)"] },
+              { id: "m5",  title: "5. Arithmetic Progressions", topics: ["General Term (aₙ) of an AP", "Sum of First n Terms (Sₙ)", "Daily-Life AP Word Problems"] },
+              { id: "m6",  title: "6. Triangles", topics: ["Basic Proportionality Theorem (Thales)", "Converse of BPT", "Similarity Criteria (AA, SAS, SSS)"] },
+              { id: "m7",  title: "7. Coordinate Geometry", topics: ["Distance Formula & Collinearity", "Section Formula (Internal Division)", "Midpoint Formula Applications"] },
+              { id: "m8",  title: "8. Introduction to Trigonometry", topics: ["Trigonometric Ratios", "Standard Angles (0°, 30°, 45°, 60°, 90°)", "Trigonometric Identities & Proofs"] },
+              { id: "m9",  title: "9. Applications of Trigonometry", topics: ["Angle of Elevation Problems", "Angle of Depression Problems", "Two-Triangle Heights & Distances"] },
+              { id: "m10", title: "10. Circles", topics: ["Theorem 10.1: Tangent ⊥ Radius", "Theorem 10.2: Equal External Tangents", "Board Riders & Central Angle Proofs"] },
+              { id: "m11", title: "11. Areas Related to Circles", topics: ["Length of an Arc", "Area of Minor & Major Sector", "Area of Segment of a Circle"] },
+              { id: "m12", title: "12. Surface Areas and Volumes", topics: ["Surface Area of Combined Solids", "Volume of Combined Solids", "Hollow & Cavity Solid Problems"] },
+              { id: "m13", title: "13. Statistics", topics: ["Mean of Grouped Data", "Median of Grouped Data & Missing Frequency", "Mode & Empirical Formula"] },
+              { id: "m14", title: "14. Probability", topics: ["Coins & Dice Sample Spaces", "Playing Cards (52 Cards) Problems", "Complementary Events & Bags/Balls"] }
+            ]
+          },
+          {
+            id: "c10_sci", name: "Science", totalMarks: 80, internal: 20,
+            units: [
+              { name: "Unit I: Chemical Substances – Nature & Behaviour", marks: 25, chaps: ["Chemical Reactions & Equations", "Acids, Bases & Salts", "Metals & Non-Metals", "Carbon & its Compounds"] },
+              { name: "Unit II: World of Living", marks: 25, chaps: ["Life Processes", "Control & Coordination", "How do Organisms Reproduce?", "Heredity"] },
+              { name: "Unit III: Natural Phenomena", marks: 12, chaps: ["Light – Reflection & Refraction", "The Human Eye & the Colourful World"] },
+              { name: "Unit IV: Effects of Current", marks: 13, chaps: ["Electricity", "Magnetic Effects of Electric Current"] },
+              { name: "Unit V: Natural Resources", marks: 5, chaps: ["Our Environment"] }
+            ],
+            chapters: [
+              { id: "s1",  title: "1. Chemical Reactions & Equations", topics: ["Balancing Chemical Equations", "Combination, Decomposition, Displacement & Double Displacement", "Oxidation, Reduction, Corrosion & Rancidity"] },
+              { id: "s2",  title: "2. Acids, Bases & Salts", topics: ["Indicators & Chemical Properties", "pH Scale & Everyday Importance", "Bleaching Powder, Baking Soda, Washing Soda & POP"] },
+              { id: "s3",  title: "3. Metals & Non-Metals", topics: ["Reactivity Series & Reactions", "Ionic Compounds & Properties", "Metallurgy (Extraction), Refining & Alloys"] },
+              { id: "s4",  title: "4. Carbon & its Compounds", topics: ["Covalent Bonding, Allotropes & Homologous Series", "IUPAC Naming & Functional Groups", "Ethanol, Ethanoic Acid, Soaps & Detergents"] },
+              { id: "s5",  title: "5. Life Processes", topics: ["Nutrition (Photosynthesis & Human Digestion)", "Aerobic/Anaerobic Respiration", "Transportation (Heart/Xylem/Phloem) & Excretion (Nephron)"] },
+              { id: "s6",  title: "6. Control & Coordination", topics: ["Neuron, Synapse & Reflex Arc", "Human Brain Structure & Functions", "Plant Tropisms & Endocrine Hormones"] },
+              { id: "s7",  title: "7. How do Organisms Reproduce?", topics: ["Asexual Modes (Fission, Budding, Spore, Vegetative)", "Sexual Reproduction in Flowering Plants", "Human Reproductive System & Health"] },
+              { id: "s8",  title: "8. Heredity", topics: ["Mendel's Monohybrid Cross (3:1)", "Mendel's Dihybrid Cross (9:3:3:1)", "Sex Determination in Humans"] },
+              { id: "s9",  title: "9. Light – Reflection & Refraction", topics: ["Spherical Mirrors, Ray Diagrams & Mirror Formula", "Refraction, Snell's Law & Refractive Index", "Lenses, Magnification & Power (Dioptre)"] },
+              { id: "s10", title: "10. Human Eye & Colourful World", topics: ["Human Eye & Power of Accommodation", "Defects of Vision (Myopia, Hypermetropia, Presbyopia)", "Prism Dispersion, Atmospheric Refraction & Scattering"] },
+              { id: "s11", title: "11. Electricity", topics: ["Current, Potential Difference & Ohm's Law", "Resistivity, Series & Parallel Circuits", "Joule's Law of Heating & Commercial Power (kWh)"] },
+              { id: "s12", title: "12. Magnetic Effects of Current", topics: ["Magnetic Field Lines & Right-Hand Thumb Rule", "Circular Loop, Solenoid & Electromagnet", "Fleming's Left-Hand Rule & Domestic Circuits"] },
+              { id: "s13", title: "13. Our Environment", topics: ["Ecosystem Components, Food Chains & 10% Law", "Biological Magnification", "Ozone Layer Depletion & Waste Management"] }
+            ]
+          },
+          {
+            id: "c10_sst", name: "Social Science", totalMarks: 80, internal: 20,
+            units: [
+              { name: "History: India & the Contemporary World&#8209;II", marks: 20, chaps: ["The Rise of Nationalism in Europe", "Nationalism in India", "The Making of a Global World (Sec 1–1.3)", "Print Culture & the Modern World"] },
+              { name: "Geography: Contemporary India&#8209;II", marks: 20, chaps: ["Resources & Development", "Forest & Wildlife Resources", "Water Resources", "Agriculture", "Minerals & Energy Resources", "Manufacturing Industries"] },
+              { name: "Political Science: Democratic Politics&#8209;II", marks: 20, chaps: ["Power Sharing", "Federalism", "Gender, Religion & Caste", "Political Parties", "Outcomes of Democracy"] },
+              { name: "Economics: Understanding Economic Dev.", marks: 20, chaps: ["Development", "Sectors of the Indian Economy", "Money & Credit", "Globalisation & the Indian Economy"] }
+            ],
+            chapters: [
+              { id: "ss1",  title: "History 1: Rise of Nationalism in Europe", topics: ["French Revolution & Napoleonic Code (1804)", "Age of Revolutions (1830–1848) & Romanticism", "Unification of Germany, Italy & Balkans"] },
+              { id: "ss2",  title: "History 2: Nationalism in India", topics: ["Satyagraha, Rowlatt Act & Jallianwala Bagh (1919)", "Non-Cooperation Movement & Chauri Chaura", "Salt March, Civil Disobedience & Poona Pact (1932)"] },
+              { id: "ss3",  title: "History 3 & 5: Global World & Print Culture", topics: ["Pre-Modern World: Silk Routes, Food & Conquest", "Gutenberg Press & Print Revolution in Europe", "Print Culture in India & Censorship"] },
+              { id: "ss4",  title: "Geo 1-3: Resources, Forests & Water", topics: ["Resource Planning & Soil Types of India", "Forest/Wildlife Conservation & Project Tiger", "Multi-Purpose River Projects & Rainwater Harvesting"] },
+              { id: "ss5",  title: "Geo 4: Agriculture", topics: ["Types of Farming & Cropping Seasons (Rabi, Kharif, Zaid)", "Food Crops (Rice, Wheat, Millets, Maize, Pulses)", "Cash/Fibre Crops (Sugarcane, Tea, Coffee, Cotton, Jute, Rubber)"] },
+              { id: "ss6",  title: "Geo 5-6: Minerals & Manufacturing", topics: ["Ferrous, Non-Ferrous & Non-Metallic Minerals", "Conventional & Non-Conventional Energy Resources", "Agro/Mineral Industries & Industrial Pollution"] },
+              { id: "ss7",  title: "Pol Sci 1-2: Power Sharing & Federalism", topics: ["Belgium Accommodation vs Sri Lanka Majoritarianism", "Forms of Power Sharing & Federal Features", "Union/State/Concurrent Lists & Decentralisation (1992)"] },
+              { id: "ss8",  title: "Pol Sci 3-5: Gender, Parties & Democracy", topics: ["Gender Division, Secularism & Caste in Politics", "National & State Political Parties + Reforms", "Accountable, Responsive & Legitimate Democracy"] },
+              { id: "ss9",  title: "Eco 1-2: Development & Sectors", topics: ["Per Capita Income, HDI & Sustainable Development", "Primary, Secondary & Tertiary Sectors", "Organised vs Unorganised & MGNREGA 2005"] },
+              { id: "ss10", title: "Eco 3-4: Money, Credit & Globalisation", topics: ["Modern Money, RBI & Formal vs Informal Credit", "Terms of Credit, Collateral & Self-Help Groups", "MNCs, Technology & Liberalisation"] }
+            ]
+          },
+          {
+            id: "c10_eng", name: "English", totalMarks: 80, internal: 20,
+            units: [
+              { name: "Section A: Reading Skills", marks: 20, chaps: ["Discursive Passage (10 Marks)", "Case-Based Factual Passage (10 Marks)"] },
+              { name: "Section B: Writing Skills & Grammar", marks: 20, chaps: ["Tenses, Modals, Subject-Verb Concord, Determiners, Reported Speech", "Formal Letter & Analytical Paragraph"] },
+              { name: "Section C: Language through Literature", marks: 40, chaps: ["First Flight (Prose & Poetry)", "Footprints Without Feet (Supplementary)"] }
+            ],
+            chapters: [
+              { id: "e1", title: "1. First Flight — Prose", topics: ["A Letter to God, Nelson Mandela, Two Stories about Flying", "Anne Frank, Glimpses of India, Mijbil the Otter", "Madam Rides the Bus, Sermon at Benares, The Proposal"] },
+              { id: "e2", title: "2. First Flight — Poetry", topics: ["Dust of Snow, Fire and Ice, A Tiger in the Zoo, Wild Animals", "The Ball Poem, Amanda!, The Trees", "Fog, Custard the Dragon, For Anne Gregory"] },
+              { id: "e3", title: "3. Footprints Without Feet", topics: ["Triumph of Surgery, Thief's Story, Midnight Visitor", "Question of Trust, Footprints Without Feet, Making of a Scientist", "The Necklace, Bholi, The Book That Saved the Earth"] },
+              { id: "e4", title: "4. Grammar & Writing Skills", topics: ["Tenses, Modals, Determiners & Subject-Verb Concord", "Reported Speech (Statements, Questions, Commands)", "Formal Letters & Analytical Paragraphs"] }
+            ]
+          },
+          {
+            id: "c10_san", name: "Sanskrit", totalMarks: 80, internal: 20,
+            units: [
+              { name: "खण्ड 'क': अपठित-अवबोधनम्", marks: 10, chaps: ["अपठित गद्यांश (80–100 शब्द)"] },
+              { name: "खण्ड 'ख': रचनात्मकं कार्यम्", marks: 15, chaps: ["पत्रलेखनम्, चित्रवर्णनम्/अनुच्छेदः, संवाद/कथापूर्तिः"] },
+              { name: "खण्ड 'ग': अनुप्रयुक्त-व्याकरणम्", marks: 25, chaps: ["सन्धिः, समासः, प्रत्ययाः, वाच्यम्, समयः, अव्ययाः, अशुद्धिसंशोधनम्"] },
+              { name: "खण्ड 'घ': पठित-अवबोधनम् (मणिका भाग-2)", marks: 30, chaps: ["वाङ्मयं तपः से तिरुक्कुरल्-सूक्ति-सौरभम् तक सभी पाठ"] }
+            ],
+            chapters: [
+              { id: "sn1", title: "1. अपठित एवं रचनात्मक कार्यम्", topics: ["अपठित गद्यांश अभ्यास", "औपचारिक व अनौपचारिक पत्रलेखनम्", "चित्रवर्णनम् एवं संवाद/कथापूर्तिः"] },
+              { id: "sn2", title: "2. अनुप्रयुक्त-व्याकरणम्", topics: ["व्यञ्जन व विसर्ग सन्धि", "समास (तत्पुरुष, द्वन्द्व, अव्ययीभाव) एवं प्रत्यय", "वाच्यपरिवर्तनम्, समयलेखनम्, अव्यय व अशुद्धिसंशोधनम्"] },
+              { id: "sn3", title: "3. मणिका भाग-2 (पाठ 1–5)", topics: ["वाङ्मयं तपः एवं नास्ति त्यागसमं सुखम्", "रमणीया हि सृष्टिः एषा एवं आज्ञा गुरूणां हि अविचारणीया", "अभ्यासवशगं मनः"] },
+              { id: "sn4", title: "4. मणिका भाग-2 (पाठ 6–9)", topics: ["राष्ट्रं संरक्ष्यमेव हि", "साधुवृत्तिं समाचरेत्", "तिरुक्कुरल्-सूक्ति-सौरभम्, अन्वय एवं भावार्थ"] }
+            ]
+          },
+          {
+            id: "c10_it", name: "IT (402)", totalMarks: 50, internal: 50,
+            units: [
+              { name: "Part A: Employability Skills", marks: 10, chaps: ["Communication, Self-Management, ICT, Entrepreneurial & Green Skills"] },
+              { name: "Part B Unit 1: Digital Documentation (Advanced)", marks: 8, chaps: ["LibreOffice Writer Styles, Images, Templates & TOC"] },
+              { name: "Part B Unit 2: Electronic Spreadsheet (Advanced)", marks: 10, chaps: ["Data Consolidation, Subtotals, Goal Seek, Macros & Linking"] },
+              { name: "Part B Unit 3: Database Management System (DBMS)", marks: 12, chaps: ["RDBMS, Primary/Foreign Key, SQL Queries, Forms & Reports"] },
+              { name: "Part B Unit 4: Maintain Health, Safety & Security", marks: 10, chaps: ["Workplace Safety, Hazards, Ergonomics & Emergencies"] }
+            ],
+            chapters: [
+              { id: "it1", title: "1. Part A: Employability Skills", topics: ["Communication & Self-Management Skills", "ICT Skills & OS Maintenance", "Entrepreneurial & Green Skills"] },
+              { id: "it2", title: "2. Digital Documentation (Writer)", topics: ["Styles, Fill Format & Custom Styles", "Working with Images & Wrapping", "Templates, Track Changes & Table of Contents"] },
+              { id: "it3", title: "3. Electronic Spreadsheet (Calc)", topics: ["Consolidate, Subtotals & What-If Scenarios", "Goal Seek & Solver", "Linking Sheets, Hyperlinks & Macros"] },
+              { id: "it4", title: "4. Database Management (Base)", topics: ["RDBMS Concepts, Primary Key & Foreign Key", "Tables, Data Types & Relationships", "Queries (SQL/Wizard), Forms & Reports"] },
+              { id: "it5", title: "5. Health, Safety & Security", topics: ["Workplace Safety Rules & Ergonomics", "Fire, Electrical & Slip Hazards", "Accidents, Emergencies & Evacuation"] }
+            ]
+          }
+        ]
+      },
+
+      class9: {
+        shortLabel: "Class 9",
+        pillLabel: "Class 9 CBSE",
+        label: "Class 9 CBSE (2026-27)",
+        subjects: [
+          {
+            id: "c9_math", name: "Mathematics", totalMarks: 80, internal: 20,
+            units: [
+              { name: "Unit I: Number Systems", marks: 10, chaps: ["Number Systems"] },
+              { name: "Unit II: Algebra", marks: 20, chaps: ["Polynomials", "Linear Equations in Two Variables"] },
+              { name: "Unit III: Coordinate Geometry", marks: 4, chaps: ["Coordinate Geometry"] },
+              { name: "Unit IV: Geometry", marks: 27, chaps: ["Euclid's Geometry", "Lines & Angles", "Triangles", "Quadrilaterals", "Circles"] },
+              { name: "Unit V: Mensuration", marks: 13, chaps: ["Heron's Formula", "Surface Areas & Volumes"] },
+              { name: "Unit VI: Statistics", marks: 6, chaps: ["Statistics"] }
+            ],
+            chapters: [
+              { id: "c9m1", title: "1. Number Systems", topics: ["Irrational Numbers on Number Line", "Rationalisation of Denominator", "Laws of Exponents"] },
+              { id: "c9m2", title: "2. Polynomials & Linear Equations", topics: ["Factor Theorem & Remainder", "Algebraic Identities", "Linear Equations in Two Variables"] },
+              { id: "c9m3", title: "3. Geometry Core", topics: ["Lines, Angles & Triangle Congruence", "Quadrilaterals & Midpoint Theorem", "Circle Chords & Cyclic Quadrilaterals"] },
+              { id: "c9m4", title: "4. Mensuration & Statistics", topics: ["Heron's Formula", "Cone & Sphere Surface Area/Volume", "Histograms & Frequency Polygons"] }
+            ]
+          },
+          {
+            id: "c9_sci", name: "Science", totalMarks: 80, internal: 20,
+            units: [
+              { name: "Matter – Its Nature & Behaviour", marks: 25, chaps: ["Matter in Our Surroundings", "Is Matter Pure?", "Atoms & Molecules", "Structure of Atom"] },
+              { name: "Organisation in Living World", marks: 22, chaps: ["Fundamental Unit of Life", "Tissues"] },
+              { name: "Motion, Force & Work", marks: 27, chaps: ["Motion", "Force & Laws of Motion", "Gravitation", "Work & Energy", "Sound"] },
+              { name: "Food Production", marks: 6, chaps: ["Improvement in Food Resources"] }
+            ],
+            chapters: [
+              { id: "c9s1", title: "1. Chemistry (Ch 1–4)", topics: ["States of Matter & Evaporation", "Mixtures, Solutions & Colloids", "Atoms, Molecules, Mole & Atomic Models"] },
+              { id: "c9s2", title: "2. Biology (Ch 5, 6 & 12)", topics: ["Cell Organelles & Osmosis", "Plant & Animal Tissues", "Improvement in Food Resources"] },
+              { id: "c9s3", title: "3. Physics (Ch 7–11)", topics: ["Motion Graphs & Newton's Laws", "Gravitation, Floatation & Archimedes", "Work, Energy & Sound Waves"] }
+            ]
+          }
+        ]
+      },
+
+      jee: {
+        shortLabel: "JEE",
+        pillLabel: "JEE Main & Adv",
+        label: "JEE Main & Advanced (2026-27)",
+        subjects: [
+          {
+            id: "jee_phy", name: "Physics", totalMarks: 100, internal: 0,
+            units: [
+              { name: "Mechanics", marks: 32, chaps: ["Kinematics", "NLM", "Work Power Energy", "COM & Rotation", "Gravitation"] },
+              { name: "Electrodynamics", marks: 32, chaps: ["Electrostatics", "Current Electricity", "Magnetism", "EMI & AC"] },
+              { name: "Thermal, Waves, Optics & Modern", marks: 36, chaps: ["KTG & Thermo", "SHM & Waves", "Ray & Wave Optics", "Modern Physics & Semiconductors"] }
+            ],
+            chapters: [
+              { id: "jp1", title: "1. Mechanics Core", topics: ["Kinematics & Relative Motion", "Newton's Laws, Friction & Circular Motion", "Work-Energy, COM & Rotational Motion"] },
+              { id: "jp2", title: "2. Electrodynamics", topics: ["Electrostatics, Gauss Law & Capacitors", "Current Electricity & Circuits", "Magnetism, EMI & Alternating Current"] },
+              { id: "jp3", title: "3. Thermal, Optics & Modern", topics: ["KTG & Laws of Thermodynamics", "Ray Optics & Wave Optics", "Photoelectric Effect, Atoms, Nuclei & Diodes"] }
+            ]
+          },
+          {
+            id: "jee_chem", name: "Chemistry", totalMarks: 100, internal: 0,
+            units: [
+              { name: "Physical Chemistry", marks: 34, chaps: ["Mole Concept", "Thermodynamics", "Equilibrium", "Electrochemistry", "Kinetics"] },
+              { name: "Organic Chemistry", marks: 34, chaps: ["GOC & Isomerism", "Hydrocarbons", "Haloalkanes", "Carbonyls", "Amines & Biomolecules"] },
+              { name: "Inorganic Chemistry", marks: 32, chaps: ["Periodic Table", "Chemical Bonding", "Coordination Compounds", "p, d & f-Block"] }
+            ],
+            chapters: [
+              { id: "jc1", title: "1. Physical Chemistry", topics: ["Mole Concept & Atomic Structure", "Thermodynamics & Chemical/Ionic Equilibrium", "Solutions, Electrochemistry & Chemical Kinetics"] },
+              { id: "jc2", title: "2. Organic Chemistry", topics: ["GOC, Resonance & Stereoisomerism", "Hydrocarbons & Haloalkanes/Haloarenes", "Alcohols, Carbonyls, Amines & Biomolecules"] },
+              { id: "jc3", title: "3. Inorganic Chemistry", topics: ["Periodic Trends & Chemical Bonding (MOT/VSEPR)", "Coordination Compounds & CFT", "p-Block, d & f-Block Elements"] }
+            ]
+          },
+          {
+            id: "jee_math", name: "Mathematics", totalMarks: 100, internal: 0,
+            units: [
+              { name: "Calculus", marks: 36, chaps: ["Limits & Continuity", "AOD", "Integration", "Differential Equations"] },
+              { name: "Algebra & Vectors/3D", marks: 40, chaps: ["Quadratic & Complex", "Sequences & P&C", "Matrices & Determinants", "Vectors, 3D & Probability"] },
+              { name: "Coordinate Geometry", marks: 24, chaps: ["Straight Lines", "Circles", "Parabola, Ellipse & Hyperbola"] }
+            ],
+            chapters: [
+              { id: "jm1", title: "1. Algebra & Vectors/3D", topics: ["Quadratic, Complex Numbers & Sequences", "P&C, Binomial, Matrices & Determinants", "Vectors, 3D Geometry & Probability"] },
+              { id: "jm2", title: "2. Calculus", topics: ["Limits, Continuity & Differentiability", "Applications of Derivatives", "Integration, Area & Differential Equations"] },
+              { id: "jm3", title: "3. Coordinate Geometry", topics: ["Straight Lines & Circles", "Parabola Standard Properties", "Ellipse & Hyperbola"] }
+            ]
+          }
+        ]
+      },
+
+      neet: {
+        shortLabel: "NEET",
+        pillLabel: "NEET UG Medical",
+        label: "NEET UG Medical (2026-27)",
+        subjects: [
+          {
+            id: "neet_bio", name: "Biology", totalMarks: 360, internal: 0,
+            units: [
+              { name: "Human & Plant Physiology", marks: 110, chaps: ["Photosynthesis, Respiration, Breathing, Circulation, Excretion, Neural & Chemical Control"] },
+              { name: "Genetics, Biotech & Reproduction", marks: 130, chaps: ["Human Reproduction, Inheritance, Molecular Basis, Biotechnology"] },
+              { name: "Diversity, Cell & Ecology", marks: 120, chaps: ["Biological Classification, Cell Cycle, Organisms & Ecosystems"] }
+            ],
+            chapters: [
+              { id: "nb1", title: "1. Class 11 Biology", topics: ["Diversity & Structural Organisation", "Cell Structure & Cell Division", "Plant & Human Physiology"] },
+              { id: "nb2", title: "2. Class 12 Biology", topics: ["Reproduction in Plants & Humans", "Genetics & Molecular Inheritance", "Biotechnology & Ecology"] }
+            ]
+          },
+          {
+            id: "neet_phy", name: "Physics", totalMarks: 180, internal: 0,
+            units: [
+              { name: "Mechanics & Properties of Matter", marks: 60, chaps: ["Kinematics, NLM, WPE, Rotation, Gravitation, Fluids"] },
+              { name: "Electrodynamics & Modern Physics", marks: 80, chaps: ["Electrostatics, Current, Magnetism, EMI, Dual Nature, Semiconductors"] },
+              { name: "Thermodynamics, Waves & Optics", marks: 40, chaps: ["KTG, Thermodynamics, SHM, Ray & Wave Optics"] }
+            ],
+            chapters: [
+              { id: "np1", title: "1. Mechanics & Thermal", topics: ["Kinematics, Laws of Motion & WPE", "Gravitation & Properties of Matter", "Thermodynamics, KTG & SHM"] },
+              { id: "np2", title: "2. Electrodynamics & Modern", topics: ["Electrostatics, Current & Magnetism", "Ray & Wave Optics", "Modern Physics & Logic Gates"] }
+            ]
+          },
+          {
+            id: "neet_chem", name: "Chemistry", totalMarks: 180, internal: 0,
+            units: [
+              { name: "Physical Chemistry", marks: 60, chaps: ["Mole Concept, Thermo, Equilibrium, Solutions, Electrochemistry, Kinetics"] },
+              { name: "Organic Chemistry", marks: 60, chaps: ["GOC, Hydrocarbons, Alcohols, Carbonyls, Amines, Biomolecules"] },
+              { name: "Inorganic Chemistry", marks: 60, chaps: ["Chemical Bonding, Coordination, p, d & f-Block"] }
+            ],
+            chapters: [
+              { id: "nc1", title: "1. Physical & Inorganic", topics: ["Equilibrium, Solutions & Electrochemistry", "Chemical Kinetics & Thermodynamics", "Bonding, Coordination & Block NCERT Trends"] },
+              { id: "nc2", title: "2. Organic Chemistry", topics: ["GOC & Named Reactions", "Aldehydes, Ketones, Acids & Amines", "Biomolecules & Purification"] }
+            ]
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       3. STARTER QUIZ & 3D FLASHCARDS BANK
+       ========================================================================= */
+    const DEFAULT_QUIZ = {
+      c10_math: [
+        { q: "The discriminant of a quadratic equation ax² + bx + c = 0 is:", opts: ["b² + 4ac", "b² - 4ac", "4ac - b²", "b - 4ac"], ans: 1, exp: "Discriminant D = b² - 4ac determines whether roots are distinct real (D > 0), equal (D = 0), or non-real (D < 0)." },
+        { q: "The angle between a tangent to a circle and the radius at the point of contact is:", opts: ["45°", "60°", "90°", "180°"], ans: 2, exp: "By NCERT Theorem 10.1, a tangent at any point of a circle is perpendicular (90°) to the radius through the point of contact." },
+        { q: "If the 3rd term of an AP is 5 and the 7th term is 9, what is the common difference d?", opts: ["1", "2", "3", "4"], ans: 0, exp: "(a + 6d) - (a + 2d) = 9 - 5 gives 4d = 4, so d = 1." }
+      ],
+      c10_sci: [
+        { q: "What is the SI unit of electrical resistivity (ρ)?", opts: ["Ohm (Ω)", "Ohm-metre (Ω·m)", "Volt / Metre", "Watt"], ans: 1, exp: "Since R = ρ(l/A), ρ = R·A/l, giving SI unit Ω·m." },
+        { q: "Which plant hormone promotes rapid cell division?", opts: ["Auxin", "Abscisic Acid", "Cytokinin", "Ethylene"], ans: 2, exp: "Cytokinins promote rapid cell division and are concentrated in fruits and seeds." },
+        { q: "What is the chemical formula of Plaster of Paris?", opts: ["CaSO₄ · 2H₂O", "CaSO₄ · ½H₂O", "NaHCO₃", "CaOCl₂"], ans: 1, exp: "Plaster of Paris is Calcium Sulphate Hemihydrate (CaSO₄ · ½H₂O)." }
+      ],
+      c10_sst: [
+        { q: "Which Kharif crop requires temperatures above 25°C and high humidity?", opts: ["Wheat", "Rice", "Mustard", "Barley"], ans: 1, exp: "Rice is India's staple Kharif crop requiring >25°C temperature and >100 cm rainfall." },
+        { q: "In which year was the Poona Pact signed?", opts: ["1928", "1930", "1932", "1942"], ans: 2, exp: "The Poona Pact was signed in September 1932 between Mahatma Gandhi and Dr. B.R. Ambedkar." }
+      ],
+      c10_it: [
+        { q: "In RDBMS, which key uniquely identifies every record in a table?", opts: ["Foreign Key", "Primary Key", "Composite Key", "Candidate Field"], ans: 1, exp: "A Primary Key uniquely identifies each row and cannot be NULL or duplicated." }
+      ]
+    };
+
+    const DEFAULT_FLASH = {
+      c10_math: [
+        { f: "Quadratic Formula for ax² + bx + c = 0", b: "x = [ -b ± √(b² - 4ac) ] / 2a" },
+        { f: "Empirical Relationship between Mean, Median & Mode", b: "3 × Median = Mode + 2 × Mean" },
+        { f: "Section Formula for internal division in ratio m₁ : m₂", b: "P(x, y) = ( [m₁x₂ + m₂x₁] / [m₁+m₂], [m₁y₂ + m₂y₁] / [m₁+m₂] )" }
+      ],
+      c10_sci: [
+        { f: "Mirror Formula vs Lens Formula", b: "Mirror: 1/f = 1/v + 1/u   |   Lens: 1/f = 1/v - 1/u" },
+        { f: "Joule's Law of Heating", b: "H = I²Rt  (Heat depends on current², resistance, and time)" },
+        { f: "Power of a Lens (P)", b: "P = 1 / f (in metres) • SI Unit: Dioptre (D)" }
+      ],
+      c10_sst: [
+        { f: "3 Cropping Seasons of India", b: "Rabi (Winter: Wheat, Barley, Gram, Peas, Mustard) • Kharif (Monsoon: Rice, Maize, Cotton, Jute) • Zaid (Summer: Watermelon, Cucumber)" },
+        { f: "Nationalism in India Key Dates", b: "1919 Rowlatt & Jallianwala • 1920 NCM • 1922 Chauri Chaura • 1929 Purna Swaraj • 1930 Salt March • 1932 Poona Pact" }
+      ],
+      c10_it: [
+        { f: "Primary Key vs Foreign Key", b: "Primary Key uniquely identifies records in its own table; Foreign Key references a Primary Key in another table." }
+      ]
+    };
+
+    /* =========================================================================
+       4. PERSISTENT APPLICATION STATE
+       ========================================================================= */
+    const STORAGE_KEY = "studyvault_ronit_v4_luxury";
+    let state = {
+      onboarded: false,
+      name: "Ronit Raj",
+      track: "class10",
+      target: "95% - 99%",
+      theme: "light",       // Default crisp Light mode matching screenshot
+      palette: "system",    // Default System Default (Emerald) matching screenshot
+      activeSubj: "c10_math",
+      filter: "all",
+      done: {},
+      rev: {},
+      ytChap: {},           // Custom YouTube URL pinned per chapter key
+      expanded: {},
+      quizStats: { solved: 0, attempted: 0 },
+      customQuiz: {},
+      customFlash: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            quizStats: { ...state.quizStats, ...(parsed.quizStats || {}) }
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    /* =========================================================================
+       5. THEME STUDIO ENGINE
+       ========================================================================= */
+    function renderThemeStudioList() {
+      const list = document.getElementById("tpList");
+      list.innerHTML = "";
+      LUXURY_THEMES.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tp-item" + (state.palette === t.id ? " active" : "");
+        btn.innerHTML = `
+          <span class="tp-item-left">
+            <span class="tp-dot" style="background:${t.dot};"></span>
+            <span>${t.name}</span>
+          </span>
+          <span class="tp-check">✓</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.palette = t.id;
+          saveState();
+          applyTheme();
+          showToast(`Theme: ${t.name} ✨`);
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.setAttribute("data-palette", state.palette);
+
+      const activeMeta = LUXURY_THEMES.find(t => t.id === state.palette) || LUXURY_THEMES[0];
+      document.getElementById("tpCurrentName").textContent = activeMeta.name;
+      document.getElementById("modeDarkBtn").classList.toggle("active", state.theme === "dark");
+      document.getElementById("modeLightBtn").classList.toggle("active", state.theme === "light");
+      renderThemeStudioList();
+    }
+
+    function toggleThemePopover(forceState) {
+      const pop = document.getElementById("themePopover");
+      const btn = document.getElementById("btnThemeStudio");
+      const open = typeof forceState === "boolean" ? forceState : !pop.classList.contains("open");
+      pop.classList.toggle("open", open);
+      btn.classList.toggle("active", open);
+      btn.setAttribute("aria-expanded", String(open));
+    }
+
+    /* =========================================================================
+       6. DASHBOARD, KPI, SUBJECTS & CHAPTERS RENDERING
+       ========================================================================= */
+    function getTrackObj() { return SYLLABUS[state.track] || SYLLABUS.class10; }
+
+    function ensureValidSubject() {
+      const subs = getTrackObj().subjects;
+      if (!subs.some(s => s.id === state.activeSubj)) {
+        state.activeSubj = subs[0].id;
+      }
+    }
+
+    function getSubjectStats(subj) {
+      let total = 0, done = 0;
+      subj.chapters.forEach(c => {
+        c.topics.forEach((_, idx) => {
+          total++;
+          if (state.done[`${subj.id}_${c.id}_${idx}`]) done++;
+        });
+      });
+      return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function renderAll() {
+      ensureValidSubject();
+      const trackObj = getTrackObj();
+
+      // Track Switcher Pills
+      document.querySelectorAll("[data-track-pill]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.trackPill === state.track);
+      });
+
+      // Welcome Card & Blueprint Banner
+      document.getElementById("welcomeHeading").textContent = `Welcome, ${state.name}`;
+      document.getElementById("welcomeSub").textContent = trackObj.label;
+      document.getElementById("welcomeTrackPill").textContent = trackObj.pillLabel;
+      document.getElementById("welcomeTargetPill").textContent = `🎯 Target: ${state.target}`;
+      document.getElementById("bpBannerSub").textContent = `Explore unit-wise marks distribution and weightage bars for ${trackObj.label}`;
+
+      // Overall Track KPIs
+      let totalTopics = 0, doneTopics = 0, revTopics = 0;
+      trackObj.subjects.forEach(s => {
+        s.chapters.forEach(c => {
+          c.topics.forEach((_, idx) => {
+            const key = `${s.id}_${c.id}_${idx}`;
+            totalTopics++;
+            if (state.done[key]) doneTopics++;
+            if (state.rev[key]) revTopics++;
+          });
+        });
+      });
+
+      const pct = totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0;
+      document.getElementById("kpiTrackTitle").textContent = `${trackObj.shortLabel.toUpperCase()} OVERALL`;
+      document.getElementById("kpiOverallPct").textContent = `${pct}%`;
+      document.getElementById("kpiOverallBar").style.width = `${pct}%`;
+      document.getElementById("kpiOverallSub").textContent = `${doneTopics} / ${totalTopics} topics completed`;
+      document.getElementById("kpiDoneVal").textContent = doneTopics;
+      document.getElementById("kpiRevVal").textContent = revTopics;
+
+      // Practice KPI Card
+      const solved = state.quizStats.solved;
+      const attempted = state.quizStats.attempted;
+      const acc = attempted ? Math.round((solved / attempted) * 100) : 0;
+      const goalPct = Math.min(100, Math.round((attempted / 30) * 100));
+      document.getElementById("kpiAccBadge").textContent = attempted ? `ACC ${acc}%` : "ACC";
+      document.getElementById("kpiPracticeVal").textContent = `${solved} / ${attempted}`;
+      document.getElementById("kpiPracticeBar").style.width = `${goalPct}%`;
+
+      // Highlight active KPI card
+      document.getElementById("kpiCardAll").classList.toggle("active-kpi", state.filter === "all");
+      document.getElementById("kpiCardDone").classList.toggle("active-kpi", state.filter === "done");
+      document.getElementById("kpiCardRev").classList.toggle("active-kpi", state.filter === "rev");
+
+      // Subject Pills with Inline % Badge
+      const subjBar = document.getElementById("subjectBar");
+      subjBar.innerHTML = "";
+      trackObj.subjects.forEach(s => {
+        const st = getSubjectStats(s);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "subj-pill" + (s.id === state.activeSubj ? " active" : "");
+        btn.innerHTML = `<span>${s.name}</span><span class="subj-pct">${st.pct}%</span>`;
+        btn.addEventListener("click", () => {
+          state.activeSubj = s.id;
+          arenaSubjId = s.id;
+          quizIdx = 0;
+          fcIdx = 0;
+          saveState();
+          renderAll();
+        });
+        subjBar.appendChild(btn);
+      });
+
+      // Filter Pills Active State
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      renderChapters();
+      renderArenaSelect();
+    }
+
+    function renderChapters() {
+      const trackObj = getTrackObj();
+      const subj = trackObj.subjects.find(s => s.id === state.activeSubj);
+      const list = document.getElementById("chaptersList");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      list.innerHTML = "";
+
+      if (!subj) return;
+      let visibleChapters = 0;
+
+      subj.chapters.forEach(chap => {
+        const topics = chap.topics.map((text, idx) => {
+          const key = `${subj.id}_${chap.id}_${idx}`;
+          return {
+            text,
+            key,
+            isDone: !!state.done[key],
+            isRev: !!state.rev[key]
+          };
+        });
+
+        const matchedTopics = topics.filter(t => {
+          if (state.filter === "done" && !t.isDone) return false;
+          if (state.filter === "pending" && t.isDone) return false;
+          if (state.filter === "rev" && !t.isRev) return false;
+          if (query && !chap.title.toLowerCase().includes(query) && !t.text.toLowerCase().includes(query)) return false;
+          return true;
+        });
+
+        if (!matchedTopics.length) return;
+        visibleChapters++;
+
+        const doneCount = topics.filter(t => t.isDone).length;
+        const pct = Math.round((doneCount / topics.length) * 100);
+        const chapKey = `${subj.id}_${chap.id}`;
+        const pinnedUrl = state.ytChap[chapKey] || "";
+        const isOpen = state.expanded[chapKey] === true || !!query || state.filter !== "all";
+
+        const card = document.createElement("div");
+        card.className = "chapter-card" + (isOpen ? " open" : "");
+
+        // Chapter Header Row
+        const row = document.createElement("div");
+        row.className = "chapter-row";
+
+        const left = document.createElement("div");
+        left.className = "chapter-left";
+        left.innerHTML = `
+          <span class="chap-chevron">▼</span>
+          <div>
+            <div class="chap-title">${chap.title}</div>
+            <div class="chap-sub">Completed: ${doneCount}/${topics.length} (${pct}%)</div>
+          </div>
+        `;
+        left.addEventListener("click", () => {
+          state.expanded[chapKey] = !isOpen;
+          saveState();
+          renderChapters();
+        });
+
+        // 3 Inline Action Controls: ▶ Video, 📌, ⚡ Quiz
+        const actions = document.createElement("div");
+        actions.className = "chapter-actions";
+
+        const videoBtn = document.createElement("button");
+        videoBtn.type = "button";
+        videoBtn.className = "btn-video-pill";
+        videoBtn.innerHTML = `<span>▶</span><span>Video</span>`;
+        videoBtn.title = pinnedUrl ? "Open your pinned YouTube lecture" : "Search YouTube lecture for this chapter";
+        videoBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          const url = pinnedUrl || `https://www.youtube.com/results?search_query=${encodeURIComponent(trackObj.pillLabel + " " + subj.name + " " + chap.title + " one shot")}`;
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+
+        const pinBtn = document.createElement("button");
+        pinBtn.type = "button";
+        pinBtn.className = "btn-pin-circle" + (pinnedUrl ? " pinned" : "");
+        pinBtn.textContent = "📌";
+        pinBtn.title = pinnedUrl ? "Edit pinned YouTube URL" : "Pin custom YouTube URL";
+        pinBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          openYtPinModal(chapKey, `${subj.name} — ${chap.title}`);
+        });
+
+        const quizBtn = document.createElement("button");
+        quizBtn.type = "button";
+        quizBtn.className = "btn-quiz-pill";
+        quizBtn.innerHTML = `<span>⚡</span><span>Quiz</span>`;
+        quizBtn.title = `Practice ${subj.name} MCQs`;
+        quizBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          arenaSubjId = subj.id;
+          quizIdx = 0;
+          switchArenaTab("quiz");
+          renderArenaSelect();
+          document.getElementById("arenaSection").scrollIntoView({ behavior: "smooth" });
+        });
+
+        actions.append(videoBtn, pinBtn, quizBtn);
+        row.append(left, actions);
+        card.appendChild(row);
+
+        // Expandable Sub-Topics Body
+        const body = document.createElement("div");
+        body.className = "chapter-body";
+
+        matchedTopics.forEach(item => {
+          const tRow = document.createElement("div");
+          tRow.className = "topic-row";
+
+          const lbl = document.createElement("label");
+          lbl.className = "topic-label";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "topic-check";
+          cb.checked = item.isDone;
+          cb.addEventListener("change", () => {
+            state.done[item.key] = cb.checked;
+            saveState();
+            renderAll();
+            if (cb.checked) showToast("Topic completed! ✅");
+          });
+
+          const txt = document.createElement("span");
+          txt.className = "topic-text" + (item.isDone ? " done" : "");
+          txt.textContent = item.text;
+
+          lbl.append(cb, txt);
+
+          const revBtn = document.createElement("button");
+          revBtn.type = "button";
+          revBtn.className = "rev-toggle" + (item.isRev ? " flagged" : "");
+          revBtn.textContent = item.isRev ? "★ Rev" : "☆ Rev";
+          revBtn.addEventListener("click", () => {
+            state.rev[item.key] = !state.rev[item.key];
+            saveState();
+            renderAll();
+            showToast(state.rev[item.key] ? "Marked for revision ★" : "Removed revision flag");
+          });
+
+          tRow.append(lbl, revBtn);
+          body.appendChild(tRow);
+        });
+
+        card.appendChild(body);
+        list.appendChild(card);
+      });
+
+      if (!visibleChapters) {
+        list.innerHTML = `
+          <div style="text-align:center;padding:30px 18px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:14px;color:var(--text-muted);font-size:0.86rem;">
+            No topics match this filter right now. Try switching to <strong>All Topics</strong> or clearing your search.
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       7. SYLLABUS BLUEPRINT & MARKS WEIGHTAGE MODAL
+       ========================================================================= */
+    let activeBpSubjId = null;
+
+    function openBlueprintModal() {
+      const trackObj = getTrackObj();
+      document.getElementById("bpModalTitle").textContent = `📘 ${trackObj.label} Blueprint`;
+      activeBpSubjId = state.activeSubj;
+      renderBlueprintBody();
+      document.getElementById("blueprintModal").classList.add("open");
+    }
+
+    function renderBlueprintBody() {
+      const trackObj = getTrackObj();
+      const tabs = document.getElementById("bpTabs");
+      const body = document.getElementById("bpBody");
+      tabs.innerHTML = "";
+
+      trackObj.subjects.forEach(s => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bp-tab" + (s.id === activeBpSubjId ? " active" : "");
+        btn.textContent = s.name;
+        btn.addEventListener("click", () => {
+          activeBpSubjId = s.id;
+          renderBlueprintBody();
+        });
+        tabs.appendChild(btn);
+      });
+
+      const subj = trackObj.subjects.find(s => s.id === activeBpSubjId) || trackObj.subjects[0];
+      const maxMarks = Math.max(...subj.units.map(u => u.marks), 1);
+
+      let html = `
+        <div class="bp-summary">
+          <span class="bp-chip">Theory: ${subj.totalMarks} Marks</span>
+          ${subj.internal ? `<span class="bp-chip">Internal / Practical: ${subj.internal} Marks</span>` : ""}
+          <span class="bp-chip">Total Units: ${subj.units.length}</span>
+        </div>
+      `;
+
+      subj.units.forEach(u => {
+        const widthPct = Math.round((u.marks / maxMarks) * 100);
+        const sharePct = Math.round((u.marks / subj.totalMarks) * 100);
+        html += `
+          <div class="bp-unit">
+            <div class="bp-uhead">
+              <div class="bp-uname">${u.name}</div>
+              <div class="bp-umarks">${u.marks} Marks (${sharePct}%)</div>
+            </div>
+            <div class="bp-bar"><div class="bp-bar-fill" data-target-w="${widthPct}%"></div></div>
+            <div class="bp-uchaps"><strong style="color:var(--text-secondary);">Chapters:</strong> ${u.chaps.join(" • ")}</div>
+          </div>
+        `;
+      });
+
+      body.innerHTML = html;
+
+      // Animate horizontal marks weightage bars smoothly after render
+      requestAnimationFrame(() => {
+        body.querySelectorAll(".bp-bar-fill").forEach(bar => {
+          bar.style.width = bar.dataset.targetW;
+        });
+      });
+    }
+
+    /* =========================================================================
+       8. QUIZ & 3D FLASHCARDS ARENA
+       ========================================================================= */
+    let arenaSubjId = null;
+    let quizIdx = 0;
+    let fcIdx = 0;
+    let quizAnswered = false;
+
+    function switchArenaTab(tabName) {
+      document.querySelectorAll("[data-arena-tab]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.arenaTab === tabName);
+      });
+      document.getElementById("arenaQuizPane").classList.toggle("hidden", tabName !== "quiz");
+      document.getElementById("arenaFlashPane").classList.toggle("hidden", tabName !== "flash");
+      document.getElementById("arenaAddPane").classList.toggle("hidden", tabName !== "add");
+    }
+
+    function renderArenaSelect() {
+      const sel = document.getElementById("arenaSubjSelect");
+      const subs = getTrackObj().subjects;
+      if (!subs.some(s => s.id === arenaSubjId)) {
+        arenaSubjId = state.activeSubj;
+      }
+      sel.innerHTML = subs.map(s => `<option value="${s.id}" ${s.id === arenaSubjId ? "selected" : ""}>${s.name}</option>`).join("");
+      renderQuiz();
+      renderFlash();
+    }
+
+    function getQuizList() {
+      return [...(DEFAULT_QUIZ[arenaSubjId] || []), ...(state.customQuiz[arenaSubjId] || [])];
+    }
+
+    function getFlashList() {
+      return [...(DEFAULT_FLASH[arenaSubjId] || []), ...(state.customFlash[arenaSubjId] || [])];
+    }
+
+    function renderQuiz() {
+      const list = getQuizList();
+      const qEl = document.getElementById("quizQuestion");
+      const optsEl = document.getElementById("quizOpts");
+      const expEl = document.getElementById("quizExp");
+      expEl.classList.add("hidden");
+      quizAnswered = false;
+
+      document.getElementById("quizScoreMeta").textContent = `Solved: ${state.quizStats.solved} / ${state.quizStats.attempted}`;
+
+      if (!list.length) {
+        document.getElementById("quizCounter").textContent = "0 Questions";
+        qEl.textContent = "No MCQs in this subject yet. Tap '+ Add Custom' to add your own practice question!";
+        optsEl.innerHTML = "";
+        return;
+      }
+
+      quizIdx = ((quizIdx % list.length) + list.length) % list.length;
+      const item = list[quizIdx];
+      document.getElementById("quizCounter").textContent = `Question ${quizIdx + 1} of ${list.length}`;
+      qEl.textContent = item.q;
+      optsEl.innerHTML = "";
+
+      item.opts.forEach((optText, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiz-opt";
+        b.textContent = `${String.fromCharCode(65 + i)}. ${optText}`;
+        b.addEventListener("click", () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          state.quizStats.attempted++;
+          if (i === item.ans) {
+            b.classList.add("correct");
+            state.quizStats.solved++;
+            showToast("Correct! +1 Solved 🎉");
+          } else {
+            b.classList.add("wrong");
+            if (optsEl.children[item.ans]) optsEl.children[item.ans].classList.add("correct");
+            showToast("Check the explanation below 💡");
+          }
+          if (item.exp) {
+            expEl.textContent = "💡 " + item.exp;
+            expEl.classList.remove("hidden");
+          }
+          saveState();
+
+          // Update practice KPI directly without clearing revealed quiz state
+          const acc = Math.round((state.quizStats.solved / state.quizStats.attempted) * 100);
+          document.getElementById("kpiAccBadge").textContent = `ACC ${acc}%`;
+          document.getElementById("kpiPracticeVal").textContent = `${state.quizStats.solved} / ${state.quizStats.attempted}`;
+          document.getElementById("kpiPracticeBar").style.width = `${Math.min(100, Math.round((state.quizStats.attempted / 30) * 100))}%`;
+          document.getElementById("quizScoreMeta").textContent = `Solved: ${state.quizStats.solved} / ${state.quizStats.attempted}`;
+        });
+        optsEl.appendChild(b);
+      });
+    }
+
+    function renderFlash() {
+      const list = getFlashList();
+      const card = document.getElementById("fcCard");
+      card.classList.remove("flipped");
+      if (!list.length) {
+        document.getElementById("fcCounter").textContent = "0 Cards";
+        document.getElementById("fcFront").textContent = "No flashcards for this subject yet. Tap '+ Add Custom' to create one!";
+        document.getElementById("fcBack").textContent = "Your saved formula or answer will appear here.";
+        return;
+      }
+      fcIdx = ((fcIdx % list.length) + list.length) % list.length;
+      document.getElementById("fcCounter").textContent = `Card ${fcIdx + 1} of ${list.length}`;
+      document.getElementById("fcFront").textContent = list[fcIdx].f;
+      document.getElementById("fcBack").textContent = list[fcIdx].b;
+    }
+
+    /* =========================================================================
+       9. ANIMATED WELCOME & ONBOARDING POP-UP + YOUTUBE PIN MODAL
+       ========================================================================= */
+    let obSelectedTrack = "class10";
+    let activePinChapKey = null;
+
+    function openOnboardingModal() {
+      document.getElementById("obNameInput").value = state.name || "";
+      document.getElementById("obTargetSelect").value = state.target || "95% - 99%";
+      obSelectedTrack = state.track || "class10";
+      document.querySelectorAll("[data-ob-track]").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.obTrack === obSelectedTrack);
+      });
+      // Show close (×) button once user is already onboarded
+      document.getElementById("closeObModal").classList.toggle("hidden", !state.onboarded);
+      document.getElementById("onboardingModal").classList.add("open");
+    }
+
+    function openYtPinModal(chapKey, chapLabel) {
+      activePinChapKey = chapKey;
+      const saved = state.ytChap[chapKey] || "";
+      document.getElementById("ytChapterName").textContent = chapLabel;
+      document.getElementById("ytUrlInput").value = saved;
+      const watchBtn = document.getElementById("ytDirectWatch");
+      if (saved) {
+        watchBtn.href = saved;
+        watchBtn.classList.remove("hidden");
+      } else {
+        watchBtn.classList.add("hidden");
+      }
+      document.getElementById("ytPinModal").classList.add("open");
+    }
+
+    /* =========================================================================
+       10. POMODORO STUDY TIMER
+       ========================================================================= */
+    let pomoDefaultSec = 25 * 60;
+    let pomoSec = 25 * 60;
+    let pomoTimer = null;
+
+    function updatePomoUI() {
+      const m = String(Math.floor(pomoSec / 60)).padStart(2, "0");
+      const s = String(pomoSec % 60).padStart(2, "0");
+      document.getElementById("pomoDisplay").textContent = `${m}:${s}`;
+    }
+
+    /* =========================================================================
+       11. BOOTSTRAP & EVENT LISTENERS
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      applyTheme();
+      renderAll();
+      updatePomoUI();
+
+      // Automatically show Animated Welcome & Onboarding Pop-up on first load
+      if (!state.onboarded) {
+        openOnboardingModal();
+      }
+
+      // Header Actions
+      document.getElementById("btnJumpArena").addEventListener("click", () => {
+        document.getElementById("arenaSection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("btnPomoToggle").addEventListener("click", () => {
+        const drawer = document.getElementById("pomoDrawer");
+        const isOpen = drawer.classList.toggle("open");
+        document.getElementById("btnPomoToggle").classList.toggle("active", isOpen);
+      });
+
+      document.getElementById("btnThemeStudio").addEventListener("click", e => {
+        e.stopPropagation();
+        toggleThemePopover();
+      });
+
+      document.getElementById("themePopover").addEventListener("click", e => e.stopPropagation());
+      document.addEventListener("click", () => toggleThemePopover(false));
+
+      document.getElementById("modeDarkBtn").addEventListener("click", () => {
+        state.theme = "dark";
+        saveState();
+        applyTheme();
+        showToast("Dark mode enabled 🌙");
+      });
+      document.getElementById("modeLightBtn").addEventListener("click", () => {
+        state.theme = "light";
+        saveState();
+        applyTheme();
+        showToast("Light mode enabled ☀️");
+      });
+
+      document.getElementById("btnOpenProfile").addEventListener("click", () => {
+        toggleThemePopover(false);
+        openOnboardingModal();
+      });
+
+      // Track Bar Switcher
+      document.querySelectorAll("[data-track-pill]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.track = btn.dataset.trackPill;
+          state.filter = "all";
+          saveState();
+          renderAll();
+          showToast(`Switched to ${getTrackObj().pillLabel}`);
+        });
+      });
+
+      // Pomodoro Timer Controls
+      document.querySelectorAll("[data-pomo]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          clearInterval(pomoTimer);
+          pomoTimer = null;
+          pomoDefaultSec = Number(btn.dataset.pomo) * 60;
+          pomoSec = pomoDefaultSec;
+          document.getElementById("pomoModeTag").textContent = btn.dataset.pomoLabel;
+          document.getElementById("pomoStartBtn").textContent = "Start";
+          updatePomoUI();
+        });
+      });
+      document.getElementById("pomoStartBtn").addEventListener("click", () => {
+        const btn = document.getElementById("pomoStartBtn");
+        if (pomoTimer) {
+          clearInterval(pomoTimer);
+          pomoTimer = null;
+          btn.textContent = "Resume";
+        } else {
+          btn.textContent = "Pause";
+          pomoTimer = setInterval(() => {
+            if (pomoSec > 0) {
+              pomoSec--;
+              updatePomoUI();
+            } else {
+              clearInterval(pomoTimer);
+              pomoTimer = null;
+              btn.textContent = "Start";
+              showToast("Timer finished! Great focus session 🎯");
+            }
+          }, 1000);
+        }
+      });
+      document.getElementById("pomoResetBtn").addEventListener("click", () => {
+        clearInterval(pomoTimer);
+        pomoTimer = null;
+        pomoSec = pomoDefaultSec;
+        document.getElementById("pomoStartBtn").textContent = "Start";
+        updatePomoUI();
+      });
+
+      // Blueprint Modal
+      const bpBtn = document.getElementById("openBlueprintBtn");
+      bpBtn.addEventListener("click", openBlueprintModal);
+      bpBtn.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBlueprintModal(); }
+      });
+      document.getElementById("closeBlueprintModal").addEventListener("click", () => {
+        document.getElementById("blueprintModal").classList.remove("open");
+      });
+
+      // KPI Card Click Filters
+      document.querySelectorAll("[data-kpi]").forEach(card => {
+        card.addEventListener("click", () => {
+          state.filter = card.dataset.kpi;
+          saveState();
+          renderAll();
+        });
+      });
+      document.getElementById("kpiCardPractice").addEventListener("click", () => {
+        document.getElementById("arenaSection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Filter Buttons & Search Input
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          saveState();
+          renderAll();
+        });
+      });
+      document.getElementById("searchInput").addEventListener("input", renderChapters);
+
+      // Onboarding Pop-up Form
+      document.querySelectorAll("[data-ob-track]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          obSelectedTrack = btn.dataset.obTrack;
+          document.querySelectorAll("[data-ob-track]").forEach(b => b.classList.toggle("selected", b === btn));
+        });
+      });
+      document.getElementById("onboardingForm").addEventListener("submit", e => {
+        e.preventDefault();
+        state.name = document.getElementById("obNameInput").value.trim() || "Ronit Raj";
+        state.track = obSelectedTrack;
+        state.target = document.getElementById("obTargetSelect").value;
+        state.onboarded = true;
+        saveState();
+        document.getElementById("onboardingModal").classList.remove("open");
+        renderAll();
+        showToast(`Welcome aboard, ${state.name}! 🚀`);
+      });
+      document.getElementById("closeObModal").addEventListener("click", () => {
+        document.getElementById("onboardingModal").classList.remove("open");
+      });
+
+      // YouTube Pin Modal
+      document.getElementById("closeYtModal").addEventListener("click", () => {
+        document.getElementById("ytPinModal").classList.remove("open");
+      });
+      document.getElementById("ytSaveBtn").addEventListener("click", () => {
+        const url = document.getElementById("ytUrlInput").value.trim();
+        if (!url) {
+          showToast("Paste a YouTube link first");
+          return;
+        }
+        if (activePinChapKey) {
+          state.ytChap[activePinChapKey] = url;
+          saveState();
+          renderChapters();
+          showToast("YouTube lecture pinned! 📌");
+        }
+        document.getElementById("ytPinModal").classList.remove("open");
+      });
+      document.getElementById("ytRemoveBtn").addEventListener("click", () => {
+        if (activePinChapKey && state.ytChap[activePinChapKey]) {
+          delete state.ytChap[activePinChapKey];
+          saveState();
+          renderChapters();
+          showToast("Pinned video removed");
+        }
+        document.getElementById("ytPinModal").classList.remove("open");
+      });
+
+      // Close Modals on Backdrop Click & Escape
+      ["blueprintModal", "ytPinModal"].forEach(id => {
+        document.getElementById(id).addEventListener("click", e => {
+          if (e.target.id === id) document.getElementById(id).classList.remove("open");
+        });
+      });
+      document.getElementById("onboardingModal").addEventListener("click", e => {
+        if (e.target.id === "onboardingModal" && state.onboarded) {
+          document.getElementById("onboardingModal").classList.remove("open");
+        }
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          toggleThemePopover(false);
+          document.getElementById("blueprintModal").classList.remove("open");
+          document.getElementById("ytPinModal").classList.remove("open");
+          if (state.onboarded) document.getElementById("onboardingModal").classList.remove("open");
+        }
+      });
+
+      // Arena Tabs & Interactions
+      document.querySelectorAll("[data-arena-tab]").forEach(btn => {
+        btn.addEventListener("click", () => switchArenaTab(btn.dataset.arenaTab));
+      });
+      document.getElementById("arenaSubjSelect").addEventListener("change", e => {
+        arenaSubjId = e.target.value;
+        quizIdx = 0;
+        fcIdx = 0;
+        renderQuiz();
+        renderFlash();
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", () => {
+        quizIdx++;
+        renderQuiz();
+      });
+
+      const flipCard = () => document.getElementById("fcCard").classList.toggle("flipped");
+      document.getElementById("fcStage").addEventListener("click", flipCard);
+      document.getElementById("fcStage").addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipCard(); }
+      });
+      document.getElementById("fcFlipBtn").addEventListener("click", flipCard);
+      document.getElementById("fcPrevBtn").addEventListener("click", () => { fcIdx--; renderFlash(); });
+      document.getElementById("fcNextBtn").addEventListener("click", () => { fcIdx++; renderFlash(); });
+
+      // Custom Card Form
+      document.getElementById("customType").addEventListener("change", e => {
+        const isQuiz = e.target.value === "quiz";
+        document.getElementById("customFlashFields").classList.toggle("hidden", isQuiz);
+        document.getElementById("customQuizFields").classList.toggle("hidden", !isQuiz);
+      });
+      document.getElementById("customForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const type = document.getElementById("customType").value;
+        const q = document.getElementById("customQ").value.trim();
+        if (!q) return;
+
+        if (type === "flash") {
+          const ans = document.getElementById("customAns").value.trim();
+          if (!ans) { showToast("Please enter an answer"); return; }
+          state.customFlash[arenaSubjId] = state.customFlash[arenaSubjId] || [];
+          state.customFlash[arenaSubjId].push({ f: q, b: ans });
+          showToast("3D Flashcard saved! 🃏");
+        } else {
+          const opts = ["optA", "optB", "optC", "optD"].map(id => document.getElementById(id).value.trim());
+          if (opts.some(o => !o)) { showToast("Fill all 4 options"); return; }
+          state.customQuiz[arenaSubjId] = state.customQuiz[arenaSubjId] || [];
+          state.customQuiz[arenaSubjId].push({
+            q,
+            opts,
+            ans: Number(document.getElementById("correctIdx").value),
+            exp: document.getElementById("customExp").value.trim()
+          });
+          showToast("Custom MCQ saved! ⚡");
+        }
+        saveState();
+        e.target.reset();
+        document.getElementById("customFlashFields").classList.remove("hidden");
+        document.getElementById("customQuizFields").classList.add("hidden");
+        renderQuiz();
+        renderFlash();
+      });
+    });
+  </script>
+</body>
+</html>
